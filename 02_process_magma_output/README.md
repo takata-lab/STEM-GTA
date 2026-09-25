@@ -4,7 +4,7 @@ Reads MAGMA gene-set analysis output (`.gsa.out`), classifies each bin's -log10(
 into deciles, and visualizes the spatial distribution on the tissue section.
 
 ## File structure
-
+```text
 02_process_magma_output/
 ├── README.md
 ├── STEM-GTA_50bin_process_magma_functions_en.R # Function definitions
@@ -17,7 +17,7 @@ into deciles, and visualizes the spatial distribution on the tissue section.
 └── output/
 　├── E165_E1S3_bin50_annot.jpg
 　└── E165_E1S3_bin50_decile.jpg
-
+```
 
 **About the target data**: The plotting functions in this script are designed for Stereo-seq
 (MOSTA) spatial bins (e.g. bin50: a grid unit that may contain multiple cells, with coordinates
