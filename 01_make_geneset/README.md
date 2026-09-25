@@ -5,7 +5,7 @@ A pipeline that extracts, for each bin/cell, the genes with high expression spec
 macaque (TXT format), and produces gene lists for MAGMA gene-set analysis.
 
 ## File structure
-
+```text
 01_make_geneset/
 ├── README.md
 ├── STEM-GTA_MakingGeneset_functions_en.R # Function definitions
@@ -20,7 +20,7 @@ macaque (TXT format), and produces gene lists for MAGMA gene-set analysis.
   ├── MOSTA_E165_E1S1_geneCountSummary.txt
   ├── Macaque_T573_magmaGenelist.txt
   └── Macaque_T573_geneCountSummary.txt
-
+```
 
 ## Obtaining the data
 
