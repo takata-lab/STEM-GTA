@@ -1,0 +1,17 @@
+name: STEM-GTA
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - r-base=4.3
+  - r-here
+  - r-ggplot2
+  - r-patchwork
+  - r-stringr
+  - r-rcolorbrewer
+  - r-tidyverse
+  - r-anndata
+  - anndata=0.13.3.post0
+  - numpy
+  - r-data.table
+  - r-matrix
