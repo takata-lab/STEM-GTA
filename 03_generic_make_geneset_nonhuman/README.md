@@ -172,7 +172,7 @@ See [FUNCTIONS.md](FUNCTIONS.md) for details.
   - `asif`: keep them as they are (see the notes below)
 - `gene_pool`: the gene set of the non-human species (a vector of Ensembl IDs, or a data frame with a column of Ensembl IDs). If omitted, all the genes in the data you passed are used. Genes are counted by whether they are in the pool, not by whether they have a value.
 - `filter_by_ThisInput`: `TRUE` keeps only genes present in the data. `FALSE` expands to all genes in the Loc file × all samples and keeps NA. When there are many samples, `FALSE` uses a large amount of memory. `TRUE` is sufficient for creating gene sets.
-- `for_MAGMA_fileName`: if a file name is given, writes two columns, `sample ID<TAB>human Ensembl ID` (no header; rows whose expression is NA are omitted). The expression values are not included. It is normally not needed (gene sets are created with the steps in section 5).
+- `all_mapped_genes_fileName`: if a file name is given, writes two columns, `sample ID<TAB>human Ensembl ID` (no header; rows whose expression is NA are omitted). The expression values are not included. It is normally not needed (gene sets are created with the steps in section 5).
 
 ### Record of dropped genes
 
