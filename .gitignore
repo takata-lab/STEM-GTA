@@ -47,3 +47,8 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Data files for the general-purpose STEM-GTA workflow
+03_generic_make_geneset_nonhuman/data/*
+!03_generic_make_geneset_nonhuman/data/macaq_test_*.txt
+!03_generic_make_geneset_nonhuman/data/.gitkeep
