@@ -246,8 +246,9 @@ convert_ensembl_to_human_ortholog <- function(df,
 #'   or `Ensembl_gene_identifier` column. If `NULL`, all genes in `res$data`.
 #' @param filter_by_ThisInput If `TRUE`, only genes present in the data. If `FALSE`, all genes of the Loc file x all
 #'   samples, with `NA` where there are no data (uses a lot of memory when there are many samples).
-#' @param all_mapped_genes_fileName If given, a per-sample gene list (sample ID and human Ensembl ID, tab-separated, without
-#'   header) is written. Normally not needed.
+#' @param all_mapped_genes_fileName Optional output file listing all mapped genes with non-missing expression values
+#'   in each sample (sample ID and human Ensembl ID, tab-separated, without header).
+#'   The file is in MAGMA-compatible format, but no expression-specificity-based gene selection is applied.
 #' @param many_to_one How to handle human genes to which several genes of the species correspond:
 #'   * `"one2manyinMyGenes"`: drop the gene if several genes of the pool correspond to it, keep it otherwise.
 #'   * `"drop"`: drop the gene if several genes correspond to it in the whole filtered Compara.
