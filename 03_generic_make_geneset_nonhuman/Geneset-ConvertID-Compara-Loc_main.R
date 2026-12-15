@@ -221,7 +221,7 @@ ENS$sample_id %>% unique %>% length
 ##Adding TPM or log values changes their meaning. If you add them, use raw counts.
 ##GeneSymbol
 GSconverted <- MergeLoc(res= GSwithCompara, Loc_ENS= LocwithEns, sampleID_col= "sample_id", Expr_col= "expr", 
-						filter_by_ThisInput= FALSE, for_MAGMA_fileName= "macaq_test_geneSymbolconverted.txt", many_to_one= "one2manyinMyGenes")
+						filter_by_ThisInput= FALSE, all_mapped_genes_fileName= "macaq_test_geneSymbolconverted.txt", many_to_one= "one2manyinMyGenes")
 dim(GSconverted$data)
 #[1] 402150     21
 system("head -3 macaq_test_geneSymbolconverted.txt; wc -l macaq_test_geneSymbolconverted.txt")
@@ -233,7 +233,7 @@ system("head -3 macaq_test_geneSymbolconverted.txt; wc -l macaq_test_geneSymbolc
 ##EntrezID
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "one2manyinMyGenes")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "one2manyinMyGenes")
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
 #[1] 402150     21
 system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted.txt")
@@ -249,7 +249,7 @@ system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted
 ## Check the difference between many_to_one and gene_pool. If you only want to run the example, you can skip this
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "drop")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "drop")
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
 #[1] 402150     21
 system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted.txt")
@@ -260,7 +260,7 @@ system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted
 
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "sum")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "sum")
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
 #[1] 402150     10
 system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted.txt")
@@ -274,7 +274,7 @@ ENZconverted_df %>% dim
 
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "asif")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "asif")
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
 #[1] 402150     21
 system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted.txt")
@@ -292,7 +292,7 @@ MyGenePool <- MF_convert_MT$MasterTable %>% select(Ensembl_gene_identifier) %>% 
 
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE, gene_pool= MyGenePool,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "sum")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "sum")
                       
 
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
@@ -308,7 +308,7 @@ ENZconverted_df %>% dim
 
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns, sampleID_col = "sample_id",
                       Expr_col = "expr", filter_by_ThisInput = FALSE, gene_pool= MyGenePool,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "asif")
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt", many_to_one = "asif")
 dim(ENZconverted$data)     # about 19150 (number of rows of the Loc) x number of samples
 #[1] 402150     21
 system("head -3 macaq_test_Entrezconverted.txt; wc -l macaq_test_Entrezconverted.txt")
@@ -361,7 +361,7 @@ identical(a$summary, b$summary)
 ## 7.2 Convert to human Ensembl IDs and link to the Loc file
 ##     many_to_one: drop or one2manyinMyGenes is recommended, with filter_by_ThisInput = TRUE
 ##     (with asif, calc_specificity stops if duplicated (sample, gene) pairs arise)
-##     for_MAGMA_fileName is not needed
+##     all_mapped_genes_fileName is not needed
 GSconverted <- MergeLoc(res= GSwithCompara, Loc_ENS= LocwithEns, sampleID_col= "sample_id", Expr_col= "expr",
                         filter_by_ThisInput= TRUE, many_to_one= "one2manyinMyGenes")
 dim(GSconverted$data)
