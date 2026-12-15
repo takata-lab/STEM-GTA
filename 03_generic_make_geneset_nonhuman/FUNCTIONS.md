@@ -296,7 +296,7 @@ Joins the result of `convert_to_human_ortholog` or `convert_ensembl_to_human_ort
 ```r
 MergeLoc(res, Loc_ENS, sampleID_col = NULL, Expr_col = "expr",
          gene_pool = NULL, filter_by_ThisInput = TRUE,
-         for_MAGMA_fileName = NA,
+         all_mapped_genes_fileName = NA,
          many_to_one = c("one2manyinMyGenes", "drop", "sum", "asif"))
 ```
 
@@ -309,7 +309,7 @@ MergeLoc(res, Loc_ENS, sampleID_col = NULL, Expr_col = "expr",
 | `Expr_col` | The name of the expression column. |
 | `gene_pool` | The gene set of your species. A vector of Ensembl IDs, or a data frame with a `homology_gene_stable_id` / `Ensembl_gene_identifier` column. If `NULL`, all the genes in `res$data`. |
 | `filter_by_ThisInput` | `TRUE`: only genes present in the data. `FALSE`: expands to all genes in the Loc file × all samples, and leaves `NA` where there is no data. |
-| `for_MAGMA_fileName` | If a file name is given, a per-sample gene list (two columns: sample ID and human Ensembl ID) is written. Normally not needed (gene sets are created from `calc_specificity` onward). |
+| `all_mapped_genes_fileName` | If a file name is given, a per-sample gene list (two columns: sample ID and human Ensembl ID) is written. Normally not needed (gene sets are created from `calc_specificity` onward). |
 | `many_to_one` | How to handle the case where several genes of your species correspond to one human gene (see below). |
 
 ### Details
@@ -339,7 +339,7 @@ A list with the following three elements.
 - `dropped`: the input IDs that were dropped, and the reason. In addition to the reasons of `convert_*`, it includes `not_in_pool`, `dropped_by_compara`, `dropped_by_pool`, `not_in_Loc`.
 - `summary`: the number of input IDs per reason. It includes the rows `kept` (number of input IDs that remained), `total_input` (number of input IDs) and `kept_human_genes` (number of human genes with a value).
 
-When `for_MAGMA_fileName` is specified, two columns, `sample ID<TAB>human Ensembl ID`, are written without a header, tab-separated (rows whose expression is NA are excluded; the expression values are not included in the file).
+When `all_mapped_genes_fileName` is specified, two columns, `sample ID<TAB>human Ensembl ID`, are written without a header, tab-separated (rows whose expression is NA are excluded; the expression values are not included in the file).
 
 ### Note
 - `filter_by_ThisInput = FALSE` expands to all genes in the Loc file × all samples, so it uses a large amount of memory when there are many samples. `TRUE` is sufficient for creating gene sets.
@@ -350,7 +350,7 @@ When `for_MAGMA_fileName` is specified, two columns, `sample ID<TAB>human Ensemb
 ENZconverted <- MergeLoc(res = ENZwithCompara, Loc_ENS = LocwithEns,
                       sampleID_col = "sample_id", Expr_col = "expr",
                       filter_by_ThisInput = TRUE,
-                      for_MAGMA_fileName = "macaq_test_Entrezconverted.txt",
+                      all_mapped_genes_fileName = "macaq_test_Entrezconverted.txt",
                       many_to_one = "one2manyinMyGenes")
 ENZconverted$summary
 ```
