@@ -27,8 +27,3 @@ conda activate STEM-GTA
 ```
 
 For environment details and known troubleshooting notes regarding Python interoperability during h5ad loading, see [`01_make_geneset/README.md`](./01_make_geneset/README.md).
-
-For usage instructions and function-level documentation for the general-purpose implementation, see:
-
-- [`03_generic_make_geneset_nonhuman/README.md`](./03_generic_make_geneset_nonhuman/README.md)
-- [`03_generic_make_geneset_nonhuman/FUNCTIONS.md`](./03_generic_make_geneset_nonhuman/FUNCTIONS.md)
