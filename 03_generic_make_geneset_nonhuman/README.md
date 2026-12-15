@@ -38,14 +38,14 @@ Non-human data ───────────────┘
 | `R/Input2Human_Compara_function.R`             | Functions for ID conversion and linking to the Loc file |
 | `R/hd5aAdaptor_function.R`                     | Functions that build a long-format table from an h5ad file (only needed if your data is h5ad; Python is not needed otherwise) |
 | `R/STEM-GTA_Making_GeneSet_4MAGMA_function.R`  | Functions for computing expression specificity, extracting the top-N genes and writing the MAGMA gene sets |
-| `Geneset-ConvertID-Compara-Loc_main.R`         | Usage example for the above (macaque test data) |
+| `Geneset-ConvertID-Compara-Loc_main.R`         | Usage example for the above (synthetic macaque expression data) |
 | `FUNCTIONS.md`                                 | Description of the functions |
-| `data/`                                        | Input files go here (the test data `macaq_test_*.txt` is included) |
+| `data/`                                        | Input files go here (synthetic test data `macaq_test_*.txt` are included) |
 
 ## Requirements
 
 - Shell: `wget`, `awk`, `zcat` (`gzip`)
-- R: `tidyverse` (dplyr 1.1.0 or later; `pick()` and `relationship=` are used), `data.table`, `stringr`
+- R: `tidyverse` (dplyr 1.1.1 or later; `pick()` and `relationship=` are used), `data.table`, `stringr`
 - **Only if you read h5ad files (optional)**: the R packages `reticulate`, `Matrix` and `anndata`, and the Python package anndata, are required only when you use `R/hd5aAdaptor_function.R`.
   - Run `conda activate STEM-GTA` before starting R (`R/hd5aAdaptor_function.R` is set up to use the Python of `CONDA_PREFIX`).
   - If you do not use h5ad, you do not need to install Python.
@@ -63,10 +63,24 @@ Work in this folder (the R scripts read `./data/` and `./R/` via relative paths)
 
   | sample_id | ID        | expr |
   |-----------|-----------|------|
-  | sample_4  | AATK      | 0.27 |
+  | sample_1  | FRMPD4    | 2.62 |
 
   The name of the gene ID column is arbitrary (specify it with `ID_col` in the functions). In the examples, the columns are `gene` (gene symbol), `Other_GeneID` (Entrez ID) and `Other_Ensembl_gene_identifier` (Ensembl ID).
   **`expr` must be non-negative and must not contain NA** (0 is treated as "not expressed").
+
+#### Synthetic test data
+
+Three synthetic expression datasets are provided in the `data/` directory:
+
+- `macaq_test_geneSymbol.txt` (gene symbols)
+- `macaq_test_Entrez.txt` (Entrez Gene IDs)
+- `macaq_test_Ensembl.txt` (Ensembl gene IDs)
+
+The gene identifiers were obtained from publicly available NCBI and Ensembl annotations for *Macaca fascicularis*. A pool of 2,000 genes with unambiguous mappings between the three identifier types was randomly selected. For each of 20 synthetic samples, 500 genes were randomly selected from this pool, and artificial expression values were generated.
+
+All three files contain the same 10,000 sample–gene observations and expression values, differing only in the gene identifier type.
+
+Both gene detection patterns and expression values were artificially generated. No original RNA-seq data were used. These datasets are intended solely for testing and demonstrating the workflow, not for biological interpretation.
 
 ### 2. Download and preprocessing
 
@@ -92,7 +106,7 @@ Because the same versions of the input files can no longer be downloaded, please
 
 ### 4. Conversion and linking
 
-Run `Geneset-ConvertID-Compara-Loc_main.R` from top to bottom (the macaque test data is used as an example).
+Run `Geneset-ConvertID-Compara-Loc_main.R` from top to bottom (the synthetic macaque expression data are used as an example).
 
 ```r
 # Convert the human Loc file (Entrez IDs) to Ensembl IDs (once per human genome version and Loc file)
@@ -172,7 +186,7 @@ See [FUNCTIONS.md](FUNCTIONS.md) for details.
   - `asif`: keep them as they are (see the notes below)
 - `gene_pool`: the gene set of the non-human species (a vector of Ensembl IDs, or a data frame with a column of Ensembl IDs). If omitted, all the genes in the data you passed are used. Genes are counted by whether they are in the pool, not by whether they have a value.
 - `filter_by_ThisInput`: `TRUE` keeps only genes present in the data. `FALSE` expands to all genes in the Loc file × all samples and keeps NA. When there are many samples, `FALSE` uses a large amount of memory. `TRUE` is sufficient for creating gene sets.
-- `all_mapped_genes_fileName`: if a file name is given, writes two columns, `sample ID<TAB>human Ensembl ID` (no header; rows whose expression is NA are omitted). The expression values are not included. It is normally not needed (gene sets are created with the steps in section 5).
+- `all_mapped_genes_fileName`: if a file name is given, writes two columns, `sample ID<TAB>human Ensembl ID` (no header; rows whose expression is NA are omitted). The expression values are not included, and no expression-specificity-based gene selection is applied. It is normally not needed (gene sets are created with the steps in section 5).
 
 ### Record of dropped genes
 
@@ -206,7 +220,7 @@ The value is expressed per million. The constant `10^6` does not affect the rank
 - **Raw counts are not recommended.** Differences in the total counts (depth) of each cell (bin) enter the share directly (in one dataset, the total counts per cell differed about 30-fold, from 277 to 8,251).
 - Pass **depth-normalized values** (CP10K, CPM, etc.).
   - If they are summed on a linear scale, the weight of one count in a cell with a small depth becomes large, and for sparse data the noise is amplified (example: one count is about 36 in a cell with 277 total counts, and about 1.2 in a cell with 8,251).
-  - Values multiplied by `log1p` compress this difference (about 3.6 and about 0.8 in the same example). However, the share then becomes the "share of the log values".
+  - Values transformed using `log1p` compress this difference (about 3.6 and about 0.8 in the same example). However, the share then becomes the "share of the log values".
 - The values are summed as they are. The genes that are selected change depending on which values you use. To convert `log1p`-transformed values (such as `log1p(CP10K)`) back to a linear scale, use `mutate(expr = expm1(expr))`.
 - To see how much the choice affects the result, extract the top-N genes with two kinds of values and compare the overlap per sample (e.g. with the Jaccard index).
 
@@ -235,6 +249,11 @@ For each sample, `extract_topN_cap_dt()` extracts the genes whose expression spe
 | Date the HGNC complete set was obtained | 2026-10-16 |
 | Ensembl release | 116 (human GRCh38.116, macaque Macaca_fascicularis_6.0.116) |
 | Taxon ID | 9606 (human), 9541 (*Macaca fascicularis*) |
+| Random seed for synthetic data | 1 |
+| Synthetic gene pool size | 2,000 |
+| Number of synthetic samples | 20 |
+| Number of genes per sample | 500 |
+| Synthetic expression values | Uniform distribution (0.01–3.07), rounded to two decimal places |
 
 ## Data sources
 
