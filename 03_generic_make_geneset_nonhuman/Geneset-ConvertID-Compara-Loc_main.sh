@@ -146,5 +146,5 @@ cd ..   # Leave data/ and return to this folder
 #ls "./data/${DATE}_NCBI-HGNC-GTF116_ENSG_crosswalk.tsv"
 
 ####Convert the Loc file from Entrez IDs to Ensembl IDs, and convert your own file to human Ensembl IDs so that it fits that Loc file
-####Then calculate PerMill and create the files for STEM-MAGMA
+####Then calculate expression specificity and create gene sets for STEM-GTA (MAGMA)
 Rscript Geneset-ConvertID-Compara-Loc_main.R
