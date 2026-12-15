@@ -246,7 +246,7 @@ convert_ensembl_to_human_ortholog <- function(df,
 #'   or `Ensembl_gene_identifier` column. If `NULL`, all genes in `res$data`.
 #' @param filter_by_ThisInput If `TRUE`, only genes present in the data. If `FALSE`, all genes of the Loc file x all
 #'   samples, with `NA` where there are no data (uses a lot of memory when there are many samples).
-#' @param for_MAGMA_fileName If given, a per-sample gene list (sample ID and human Ensembl ID, tab-separated, without
+#' @param all_mapped_genes_fileName If given, a per-sample gene list (sample ID and human Ensembl ID, tab-separated, without
 #'   header) is written. Normally not needed.
 #' @param many_to_one How to handle human genes to which several genes of the species correspond:
 #'   * `"one2manyinMyGenes"`: drop the gene if several genes of the pool correspond to it, keep it otherwise.
@@ -261,7 +261,7 @@ MergeLoc <- function(res,
                      Expr_col = "expr",
                      gene_pool = NULL,
                      filter_by_ThisInput = TRUE,
-                     for_MAGMA_fileName = NA,
+                     all_mapped_genes_fileName = NA,
                      many_to_one = c("one2manyinMyGenes", "drop", "sum", "asif")) {
 
     many_to_one <- match.arg(many_to_one)
@@ -346,10 +346,10 @@ MergeLoc <- function(res,
         tibble(reason = "kept_human_genes", n = nrow(used_human)))
 
     # 8. Per-sample gene list (only if a file name is given)
-    if (!is.na(for_MAGMA_fileName)) {
+    if (!is.na(all_mapped_genes_fileName)) {
         loc %>% filter(!is.na(.data[[Expr_col]])) %>%
             select(all_of(sampleID_col), agree_ensID) %>%
-            write.table(file = for_MAGMA_fileName, sep = "\t", quote = FALSE,
+            write.table(file = all_mapped_genes_fileName, sep = "\t", quote = FALSE,
                         row.names = FALSE, col.names = FALSE)
     }
     list(data = loc, dropped = dropped, summary = summary)
