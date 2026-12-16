@@ -87,7 +87,7 @@ magma \
     --out GWAS
 ```
 
-The input GWAS summary statistics must be appropriately preprocessed before analysis. The column names (`SNP`, `P`, and `N` in the example above) and sample size specification should be adapted to each GWAS dataset.
+GWAS summary statistics should be formatted according to MAGMA's input requirements. The column names (`SNP`, `P`, and `N` in the example above) and sample size specification should be adapted to each GWAS dataset.
 
 When a constant sample size is used instead of SNP-specific sample sizes, the `N=` option can be used in place of `ncol=`.
 
